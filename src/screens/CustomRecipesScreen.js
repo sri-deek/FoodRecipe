@@ -23,12 +23,12 @@ import {
     const { recipe } = route.params || {}; // Pass the  object as a parameter
     console.log('recipe',recipe);
     
-    const favoriteRecipe = useSelector(
-      (state) => state.favorites.favoriterecipes
+    const favoriteRecipes = useSelector(
+      (state) => state.favorites.favoriteRecipes
     );
-    console.log('favoriteRecipe from custom',favoriteRecipe);
+    console.log('favoriteRecipe from custom',favoriteRecipes);
     
-    const isFavourite = favoriteRecipe.includes(recipe.idCategory); // Adjust this according to your recipe structure
+    const isFavourite = favoriteRecipes.includes(recipe.idFood); // Adjust this according to your recipe structure
   
     if (!recipe) {
       return (
@@ -73,11 +73,11 @@ import {
   
         {/* Recipe Details */}
         <View style={styles.contentContainer} testID="contentContainer">
-        <Text style={styles.recipeTitle}>{recipe.title}</Text>
-  <View style={styles.sectionContainer}>
-    <Text style={styles.sectionTitle}>Content</Text>
-    <Text style={styles.contentText}>{recipe.description}</Text>
-  </View>
+          <Text style={styles.recipeTitle}>{recipe.title}</Text>
+          <View style={styles.sectionContainer}>
+            <Text style={styles.sectionTitle}>Content</Text>
+            <Text style={styles.contentText}>{recipe.cookingDescription}</Text>
+          </View>
         </View>
       </ScrollView>
     );

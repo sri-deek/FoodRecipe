@@ -19,11 +19,10 @@ export default function FavoriteScreen() {
 
   // Assuming you have a similar structure for recipes in your Redux store
   const favoriteRecipes = useSelector((state) => state.favorites);
-  const favoriteRecipesList = favoriteRecipes?.favoriterecipes || [];
-  console.log(favoriteRecipes.favoriterecipes);
+  const favoriteRecipesList = favoriteRecipes?.favoriteRecipes || [];
+  console.log(favoriteRecipes.favoriteRecipes);
   console.log('favoriteRecipesList',favoriteRecipesList);
-  
-  
+    
 
   if (favoriteRecipesList.length === 0) {
     return (
@@ -73,13 +72,33 @@ export default function FavoriteScreen() {
       >
         <Text style={{ color: "#fff" }}>Go back</Text>
       </TouchableOpacity>
-    
+      <FlatList
+        data={favoriteRecipesList}
+        contentContainerStyle={styles.listContentContainer}
+        keyExtractor={(item) => item.idFood}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.cardContainer}
+            onPress={() => navigation.navigate("RecipeDetail", item)} // Navigate to the article detail screen
+          >
+            <Image
+              source={{ uri: item.recipeImage }} // Assuming your articles have a thumbnail field
+              style={styles.recipeImage}
+            />
+            <Text style={styles.recipeTitle}>
+              {item.recipeName.length > 20
+                ? `${item.recipeName.slice(0, 20)}...`
+                : item.recipeName}
+            </Text>
+          </TouchableOpacity>
+        )}
+      />
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  emptyContainer: {
+  emptyContainer: { 
     flex: 1,
     justifyContent: "center",
     alignItems: "center",

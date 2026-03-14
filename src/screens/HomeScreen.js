@@ -7,7 +7,7 @@ import {
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
 import Categories from "../components/categories";
-import FoodItems from "../components/recipes";
+import Recipes from "../components/recipes";
 
 export default function HomeScreen() {
   const [activeCategory, setActiveCategory] = useState("Chicken");
@@ -714,7 +714,7 @@ export default function HomeScreen() {
         testID="scrollContainer"
       >
         <View style={styles.headerContainer} testID="headerContainer">
-        <Image
+          <Image
             source={{uri:'https://cdn.pixabay.com/photo/2017/02/23/13/05/avatar-2092113_1280.png'}}
             style={styles.avatar}
           />
@@ -729,12 +729,16 @@ export default function HomeScreen() {
         </View>
 
         <View testID="categoryList">
-       
+          <Categories
+            categories={categories}
+            activeCategory={activeCategory}
+            handleChangeCategory={handleChangeCategory}
+          />
         </View>
 
         <View testID="foodList">
-
-          </View>
+          <Recipes foods={filteredfoods} categories={categories} />
+        </View>
       </ScrollView>
     </View>
   );

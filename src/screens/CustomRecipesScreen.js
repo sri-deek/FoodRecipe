@@ -12,24 +12,14 @@ import {
     widthPercentageToDP as wp,
     heightPercentageToDP as hp,
   } from "react-native-responsive-screen";
-  import { useDispatch, useSelector } from "react-redux";
-  import { toggleFavorite } from "../redux/favoritesSlice";
   
   export default function CustomRecipesScreen() {
     const navigation = useNavigation();
-    const dispatch = useDispatch();
   
     const route = useRoute();
     const { recipe } = route.params || {}; // Pass the  object as a parameter
     console.log('recipe',recipe);
     
-    const favoriteRecipes = useSelector(
-      (state) => state.favorites.favoriteRecipes
-    );
-    console.log('favoriteRecipe from custom',favoriteRecipes);
-    
-    const isFavourite = favoriteRecipes.includes(recipe.idFood); // Adjust this according to your recipe structure
-  
     if (!recipe) {
       return (
         <View style={styles.container}>
@@ -37,10 +27,6 @@ import {
         </View>
       );
     }
-  
-    const handleToggleFavorite = () => {
-      dispatch(toggleFavorite(recipe)); // Adjust the action to handle recipe
-    };
   
     return (
       <ScrollView
@@ -63,12 +49,6 @@ import {
           >
             <Text>Back</Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            onPress={handleToggleFavorite}
-            style={styles.favoriteButton}
-          >
-            <Text>{isFavourite ? "♥" : "♡"}</Text>
-          </TouchableOpacity>
         </View>
   
         {/* Recipe Details */}
@@ -76,7 +56,11 @@ import {
           <Text style={styles.recipeTitle}>{recipe.title}</Text>
           <View style={styles.sectionContainer}>
             <Text style={styles.sectionTitle}>Content</Text>
-            <Text style={styles.contentText}>{recipe.cookingDescription}</Text>
+            <Text style={styles.contentText}>{recipe.description}</Text>
+          </View>
+          <View style={styles.sectionContainer}>
+            <Text style={styles.sectionTitle}>Instructions</Text>
+            <Text style={styles.contentText}>{recipe.instructions}</Text>
           </View>
         </View>
       </ScrollView>

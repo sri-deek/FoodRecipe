@@ -78,19 +78,19 @@ export default function RecipeDetailScreen(props) {
         <View style={styles.miscContainer} testID="miscContainer">
           <View style={styles.miscItem}>
             <Text style={styles.miscIcon}>🕒</Text>
-            <Text style={styles.miscText}>35 Mins</Text>
+            <Text style={styles.miscText}>recipe.duration Mins</Text>
           </View>
           <View style={styles.miscItem}>
             <Text style={styles.miscIcon}>👥</Text>
-            <Text style={styles.miscText}>03 Servings</Text>
+            <Text style={styles.miscText}>recipe.servings Servings</Text>
           </View>
           <View style={styles.miscItem}>
             <Text style={styles.miscIcon}>🔥</Text>
-            <Text style={styles.miscText}>103 Cal</Text>
+            <Text style={styles.miscText}>recipe.calories Cal</Text>
           </View>
           <View style={styles.miscItem}>
             <Text style={styles.miscIcon}>🎚️</Text>
-            <Text style={styles.miscText}>Medium</Text>
+            <Text style={styles.miscText}>recipe.difficulty</Text>
           </View>
         </View>
         

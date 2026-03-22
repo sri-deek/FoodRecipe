@@ -10,9 +10,13 @@ export default function RecipesFormScreen({ route, navigation }) {
   const [description, setDescription] = useState(
     recipeToEdit ? recipeToEdit.description : ""
   );
+  const [instructions, setInstructions] = useState(
+    recipeToEdit ? recipeToEdit.instructions : ""
+  );
+  const isFavorite = recipeToEdit ? recipeToEdit.isFavorite : false;
 
   const saverecipe = async () => {
-    const newrecipe = { title, image, description };
+    const newrecipe = { title, image, description, instructions, isFavorite };
     try {
       const storedrecipes = await AsyncStorage.getItem("customRecipes");
       const recipes = storedrecipes ? JSON.parse(storedrecipes) : [];
@@ -54,6 +58,14 @@ export default function RecipesFormScreen({ route, navigation }) {
         onChangeText={setDescription}
         multiline={true}
         numberOfLines={4}
+        style={[styles.input, { height: hp(20), textAlignVertical: "top" }]}
+      />
+      <TextInput
+        placeholder="Instructions"
+        value={instructions}
+        onChangeText={setInstructions}
+        multiline={true}
+        numberOfLines={10}
         style={[styles.input, { height: hp(20), textAlignVertical: "top" }]}
       />
       <TouchableOpacity onPress={saverecipe} style={styles.saveButton}>

@@ -6,10 +6,11 @@ import {
     Image,
     StyleSheet,
     ActivityIndicator,
+    InteractionManager
   } from "react-native";
-  import React, { useEffect, useState } from "react";
+  import React, { useCallback, useEffect, useState } from "react";
   import AsyncStorage from "@react-native-async-storage/async-storage";
-  import { useNavigation } from "@react-navigation/native";
+  import { useNavigation, useFocusEffect } from "@react-navigation/native";
   import {
     widthPercentageToDP as wp,
     heightPercentageToDP as hp,
@@ -20,17 +21,21 @@ import {
     const [recipes, setrecipes] = useState([]);
     const [loading, setLoading] = useState(true);
   
-    useEffect(() => {
-      const fetchrecipes = async () => {
-          const storedRecipes = await AsyncStorage.getItem("customRecipes");
-          if (storedRecipes) {
-            setrecipes(JSON.parse(storedRecipes));
-          }
-          setLoading(false);
-        };
-  
-      fetchrecipes();
-    }, []);
+    const fetchrecipes = async () => {
+      const storedRecipes = await AsyncStorage.getItem("customRecipes");
+      if (storedRecipes) {
+        setrecipes(JSON.parse(storedRecipes));
+      }
+      setLoading(false);
+    };
+
+    useFocusEffect(
+      useCallback (() => {
+        const task = InteractionManager.runAfterInteractions(() => {
+          fetchrecipes();
+        });
+        return () => task.cancel();
+    }, [fetchrecipes]));
   
     const handleAddrecipe = () => {
       navigation.navigate("RecipesFormScreen");
